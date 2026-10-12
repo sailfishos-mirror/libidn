@@ -37,16 +37,11 @@ For more information, see <https://www.gnu.org/software/libidn/>.
 
 # License
 
-The source code for the C library (libidn.a or libidn.so), the C#
-library (Libidn.dll) and the Java library (libidn-*.jar) are
-dual-licensed under the terms of either the GNU General Public License
-version 2.0 or later - see the file [COPYINGv2](COPYINGv2) - or the
+The source code for the C library (libidn.a or libidn.so) and the C#
+library (Libidn.dll) are dual-licensed under the terms of either the
+GNU General Public License version 2.0 or later - see the file [COPYINGv2](COPYINGv2) - or the
 GNU Lesser General Public License version 3.0 or later - see the file
 [COPYING.LESSERv3](COPYING.LESSERv3) - or both in parallel as here.
-
-The author of the Java library has agreed to also distribute it under
-the Apache License Version 2.0, see the file
-[java/LICENSE-2.0](java/LICENSE-2.0).
 
 The manual is licensed under the GNU Free Documentation License,
 Version 1.3 or any later, see the file

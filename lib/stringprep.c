@@ -568,7 +568,7 @@ stringprep_profile (const char *in,
  * Libidn is developed for the GNU/Linux system, but runs on over 20 Unix
  * platforms (including Solaris, IRIX, AIX, and Tru64) and Windows.
  * Libidn is written in C and (parts of) the API is accessible from C,
- * C++, Emacs Lisp, Python and Java.
+ * C++, Emacs Lisp and Python.
  *
  * The project web page:\n
  * https://www.gnu.org/software/libidn/

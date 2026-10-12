@@ -2,6 +2,12 @@ Libidn NEWS -- History of user-visible changes.                 -*- outline -*-
 
 * Noteworthy changes in release ?.? (????-??-??) [?]
 
+** java: The Java port has been moved to a separate project.
+The --enable-java configure option has been removed.  The Java library
+continues to be published on Maven Central as org.gnu.inet:libidn, and
+is developed at <https://codeberg.org/libidn/libidn-java>.  The
+unmaintained JNI proof of concept in contrib/java/ has been removed.
+
 
 * Noteworthy changes in release 1.44 (2026-06-16) [stable]
 

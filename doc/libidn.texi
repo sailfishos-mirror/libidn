@@ -99,8 +99,8 @@ Indices
 
 GNU Libidn is a fully documented implementation of the Stringprep,
 Punycode and IDNA specifications.  Libidn's purpose is to encode and
-decode internationalized domain name strings.  There are native C, C#
-and Java libraries.
+decode internationalized domain name strings.  There are native C and C#
+libraries.
 
 The C library contains a generic Stringprep implementation.  Profiles
 for Nameprep, iSCSI, SASL, XMPP and Kerberos V5 are included.
@@ -130,8 +130,8 @@ new system-wide getaddrinfo flag for IDN processing.
 Libidn is developed for the GNU/Linux system, but runs on over 20 Unix
 platforms (including Solaris, IRIX, AIX, and Tru64) and Windows.  The
 library is written in C and (parts of) the API is also accessible from
-C++, Emacs Lisp, Python and Java.  A native Java and C# port is
-included.
+C++, Emacs Lisp and Python.  A native C# port is included.
+The native Java port is maintained as a separate project.
 
 Also included is a command line tool, several self tests, code
 examples, and more.
@@ -484,10 +484,6 @@ A few @code{configure} options may be relevant, summarized in the
 table.
 
 @table @code
-
-@item --enable-java
-Build the Java port into a *.JAR file.  @xref{Java API}, for more
-information.
 
 @item --disable-tld
 Disable the TLD module.  This would typically only be useful if you
@@ -1703,152 +1699,10 @@ ToUnicode operation computed on the input @var{string}.
 @node Java API
 @chapter Java API
 
-Libidn has been ported to the Java programming language, and as a
-consequence most of the API is available to native Java applications.
-This section contain notes on this support, complete documentation is
-pending.
-
-The Java library, if Libidn has been built with Java support
-(@pxref{Downloading and Installing}), will be placed in
-@file{java/libidn-@value{VERSION}.jar}.  The source code is below
-@file{java/} in Maven directory layout, and there is a Maven
-@file{pom.xml} build script as well.  Source code files are in
-@file{java/src/main/java/gnu/inet/encoding/}.
-
-@section Overview
-
-This package provides a Java implementation of the Internationalized
-Domain Names in Applications (IDNA) standard. It is written entirely
-in Java and does not require any additional libraries to be set up.
-
-The gnu.inet.encoding.IDNA class offers two public functions, toASCII
-and toUnicode which can be used as follows:
-
-@example
-gnu.inet.encoding.IDNA.toASCII("bl@"ods.z@"ug");
-gnu.inet.encoding.IDNA.toUnicode("xn--blds-6qa.xn--zg-xka");
-@end example
-
-@section Miscellaneous Programs
-
-The @file{java/src/util/java/} directory contains several programs that
-are related to the Java part of GNU Libidn, but that don't need to be
-included in the main source tree or the JAR file.
-
-@subsection GenerateRFC3454
-
-This program parses RFC3454 and creates the RFC3454.java program that
-is required during the StringPrep phase.
-
-The RFC can be found at various locations, for example at
-@url{http://www.ietf.org/rfc/rfc3454.txt}.
-
-Invoke the program as follows:
-
-@example
-$ java GenerateRFC3454
-Creating RFC3454.java... Ok.
-@end example
-
-@subsection GenerateNFKC
-
-The GenerateNFKC program parses the Unicode character database file
-and generates all the tables required for NFKC. This program requires
-the two files UnicodeData.txt and CompositionExclusions.txt of version
-3.2 of the Unicode files. Note that RFC3454 (Stringprep) defines that
-Unicode version 3.2 is to be used, not the latest version.
-
-The Unicode data files can be found at
-@url{http://www.unicode.org/Public/}.
-
-Invoke the program as follows:
-
-@example
-$ java GenerateNFKC
-Creating CombiningClass.java... Ok.
-Creating DecompositionKeys.java... Ok.
-Creating DecompositionMappings.java... Ok.
-Creating Composition.java... Ok.
-@end example
-
-@subsection TestIDNA
-
-The TestIDNA program allows to test the IDNA implementation manually
-or against Simon Josefsson's test vectors.
-
-The test vectors can be found at the Libidn homepage,
-@url{https://www.gnu.org/software/libidn/}.
-
-To test the transformation manually, use:
-
-@example
-$ java -cp .:/usr/share/java/libidn.jar TestIDNA -a <string to test>
-Input: <string to test>
-Output: <toASCII(string to test)>
-$ java -cp .:/usr/share/java/libidn.jar TestIDNA -u <string to test>
-Input: <string to test>
-Output: <toUnicode(string to test)>
-@end example
-
-To test against draft-josefsson-idn-test-vectors.html, use:
-
-@example
-$ java -cp .:/usr/share/java/libidn/libidn.jar TestIDNA -t
-No errors detected!
-@end example
-
-@subsection TestNFKC
-
-The TestNFKC program allows to test the NFKC implementation manually
-or against the NormalizationTest.txt file from the Unicode data files.
-
-To test the normalization manually, use:
-
-@example
-$ java -cp .:/usr/share/java/libidn.jar TestNFKC <string to test>
-Input: <string to test>
-Output: <nfkc version of the string to test>
-@end example
-
-To test against NormalizationTest.txt:
-
-@example
-$ java -cp .:/usr/share/java/libidn.jar TestNFKC
-No errors detected!
-@end example
-
-@section Possible Problems
-
-Beware of Bugs: This Java API needs a lot more testing, especially
-with "exotic" character sets. While it works for me, it may not work
-for you.
-
-Encoding of your Java sources: If you are using non-ASCII characters
-in your Java source code, make sure javac compiles your programs with
-the correct encoding. If necessary specify the encoding using the
--encoding parameter.
-
-Java Unicode handling: Java 1.4 only handles 16-bit Unicode code
-points (i.e. characters in the Basic Multilingual Plane), this
-implementation therefore ignores all references to so-called
-Supplementary Characters (U+10000 to U+10FFFF). Starting from Java
-1.5, these characters will also be supported by Java, but this will
-require changes to this library.  See also the next section.
-
-@section A Note on Java and Unicode
-
-This library uses Java's built-in 'char' datatype. Up to Java 1.4, this
-datatype only supports 16-bit Unicode code points, also called the
-Basic Multilingual Plane. For this reason, this library doesn't work
-for Supplementary Characters (i.e. characters from U+10000 to
-U+10FFFF). All references to such characters are silently ignored.
-
-Starting from Java 1.5, also Supplementary Characters will be
-supported. However, this will require changes in the present version
-of the library. Java 1.5 is currently in beta status.
-
-For more information refer to the documentation of java.lang.Character
-in the JDK API.
+Libidn used to include a native Java port.  It is now maintained as a
+separate project, GNU Libidn for Java, at
+@url{https://codeberg.org/libidn/libidn-java}, and is available from
+Maven Central as @code{org.gnu.inet:libidn}.
 
 @node C# API
 @chapter C# API
@@ -1857,8 +1711,8 @@ The Libidn library has been ported to the C# language.  The port
 reside in the top-level @file{csharp/} directory.  Currently, no
 further documentation about the implementation or the API is
 available.  However, the C# port was based on the Java port, and the
-API is exactly the same as in the Java version.  The help files for
-the Java API may thus be useful.
+API is exactly the same as in the Java version.  The documentation
+for the Java port (@pxref{Java API}) may thus be useful.
 
 @c **********************************************************
 @c *******************  Acknowledgements  *******************

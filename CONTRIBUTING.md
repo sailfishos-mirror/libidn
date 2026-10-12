@@ -36,7 +36,6 @@ the following tools are necessary if you build Libidn in the usual way
 - Git <https://git-scm.com/>
 - Perl <https://www.cpan.org/src/http://www.cpan.org/>
 - Valgrind <https://valgrind.org/> (optional)
-- OpenJDK (for java port)
 - Mono mcs <https://www.mono-project.com/> (for C# port)
 - dot <https://www.graphviz.org/> (to generate doc/libidn-components.*)
 - Ghostscript <https://www.ghostscript.com/> (to edit PDF timestamps)
@@ -49,7 +48,7 @@ APT/DPKG-based distributions:
 apt-get install make git autoconf automake libtool gettext autopoint cvs
 apt-get install texinfo texlive texlive-plain-generic texlive-extra-utils
 apt-get install help2man gtk-doc-tools dblatex valgrind gengetopt
-apt-get install graphviz ghostscript mono-mcs gperf default-jdk-headless
+apt-get install graphviz ghostscript mono-mcs gperf
 ```
 
 DNF/RPM-based distributions:
@@ -57,7 +56,7 @@ DNF/RPM-based distributions:
 dnf install -y make git autoconf automake libtool gettext-devel cvs
 dnf install -y texinfo texinfo-tex texlive
 dnf install -y help2man gtk-doc gengetopt dblatex valgrind
-dnf install -y gperf java-latest-openjdk-devel
+dnf install -y gperf
 ```
 
 On macOS with Xcode and Homebrew:
@@ -88,7 +87,7 @@ another copy, you may want to use:
 Then configure the project as you would normally, for example:
 
 ```
-./configure --enable-java --enable-gtk-doc-pdf
+./configure --enable-gtk-doc-pdf
 ```
 
 Then build the project:

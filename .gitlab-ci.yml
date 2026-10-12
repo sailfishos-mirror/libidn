@@ -193,11 +193,11 @@ B-AlmaLinux10:
   - cat /etc/os-release
   - time apt-get update -q
   - time apt-get install -y -q eatmydata
-  - time eatmydata apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf default-jdk-headless patch
+  - time eatmydata apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf patch
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git
-  - time ./configure --enable-java --enable-gcc-warnings=error --enable-valgrind-tests
+  - time ./configure --enable-gcc-warnings=error --enable-valgrind-tests
   - time make syntax-check
   - time make -j$(nproc) V=1 VERBOSE=t check
   - make -C doc compare-makefile
@@ -231,7 +231,7 @@ B-Trisquel11:
   - sed -i 's,http://archive.trisquel.info/trisquel,http://ftp.acc.umu.se/mirror/trisquel/packages,' /etc/apt/sources.list
   - time apt-get update -q
   - time apt-get install -y -q eatmydata
-  - time eatmydata apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf default-jdk-headless codespell libidn-dev
+  - time eatmydata apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf codespell libidn-dev
   script:
   - env srcdir=tests tests/standalone.sh
   - time apt-get remove -y --purge libidn-dev | tail
@@ -260,7 +260,7 @@ B-Ubuntu2204:
   - sed -i 's,http://archive.trisquel.info/trisquel,http://ftp.acc.umu.se/mirror/trisquel/packages,' /etc/apt/sources.list
   - time apt-get update -q
   - time apt-get install -y -q eatmydata
-  - time eatmydata apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools dblatex valgrind gengetopt graphviz dotnet8 gperf default-jdk-headless patch codespell datefudge libidn-dev
+  - time eatmydata apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools dblatex valgrind gengetopt graphviz dotnet8 gperf patch codespell datefudge libidn-dev
   script:
   - env srcdir=tests tests/standalone.sh
   - time apt-get remove -y --purge libidn-dev | tail
@@ -296,7 +296,7 @@ B-Trisquel12:
   - sed -i 's,archive.trisquel.info/trisquel,ftp.acc.umu.se/mirror/trisquel/packages,' /etc/apt/sources.list
   - time apt-get update -q
   - time apt-get install -y -q eatmydata
-  - time eatmydata apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf default-jdk-headless codespell libidn-dev
+  - time eatmydata apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf codespell libidn-dev
   script:
   - env srcdir=tests tests/standalone.sh
   - time apt-get remove -y --purge libidn-dev | tail
@@ -321,11 +321,11 @@ B-Ubuntu2404:
   before_script:
   - cat /etc/os-release
   - time apt-get update -qq
-  - time apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz dotnet8 gperf default-jdk-headless patch codespell | tee pkgs.log | tail
+  - time apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz dotnet8 gperf patch codespell | tee pkgs.log | tail
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git
-  - time ./configure --enable-java --enable-gcc-warnings=error --disable-silent-rules
+  - time ./configure --enable-gcc-warnings=error --disable-silent-rules
   - grep '^HAVE_DOTNET = 1$' Makefile > /dev/null
   - grep '^HAVE_MONO = $' Makefile > /dev/null
   - time make -j$(nproc) syntax-check
@@ -340,11 +340,11 @@ B-Ubuntu2604-arm64:
   before_script:
   - cat /etc/os-release
   - time apt-get update -qq
-  - time apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz dotnet10 gperf default-jdk-headless patch codespell indent | tee pkgs.log | tail
+  - time apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz dotnet10 gperf patch codespell indent | tee pkgs.log | tail
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git
-  - time ./configure --enable-java --enable-gcc-warnings=error
+  - time ./configure --enable-gcc-warnings=error
   - grep '^HAVE_DOTNET = 1$' Makefile > /dev/null
   - grep '^HAVE_MONO = $' Makefile > /dev/null
   - time make -j$(nproc) syntax-check
@@ -394,11 +394,11 @@ B-Debian9:
   before_script:
   - printf "deb http://archive.debian.org/debian/ stretch main\ndeb http://archive.debian.org/debian/ stretch-backports main\ndeb http://archive.debian.org/debian-security/ stretch/updates main\n" > /etc/apt/sources.list # https://github.com/debuerreotype/docker-debian-eol-artifacts/issues/10
   - time apt-get update -y
-  - time apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf default-jdk-headless | tee pkgs.log | tail
+  - time apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf | tee pkgs.log | tail
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git
-  - time ./configure --enable-java --enable-gcc-warnings=error
+  - time ./configure --enable-gcc-warnings=error
   - time make -j$(nproc) check V=1 VERBOSE=t
   - time make -j$(nproc) dist
   - time make -j$(nproc) syntax-check
@@ -409,11 +409,11 @@ B-Debian-testing:
   stage: build
   before_script:
   - time apt-get update -qq
-  - time apt-get install -y -q make git wget autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz mono-mcs gperf default-jdk-headless codespell | tee pkgs.log | tail
+  - time apt-get install -y -q make git wget autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz mono-mcs gperf codespell | tee pkgs.log | tail
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git
-  - time ./configure --enable-java --enable-gcc-warnings=error
+  - time ./configure --enable-gcc-warnings=error
   - time make -j$(nproc) check V=1 VERBOSE=t
   - time make -j$(nproc) distcheck V=1 VERBOSE=t
   - make -j$(nproc) install
@@ -429,11 +429,11 @@ B-Fedora-latest:
   before_script:
   - cat /etc/os-release
   - time dnf update -y
-  - time dnf install -y make git wget patch autoconf automake libtool gettext-devel glibc-gconv-extra cvs texinfo texinfo-tex texlive help2man gtk-doc gengetopt dblatex valgrind gperf java-latest-openjdk-devel mono-devel codespell graphviz | tee pkgs.log | tail
+  - time dnf install -y make git wget patch autoconf automake libtool gettext-devel glibc-gconv-extra cvs texinfo texinfo-tex texlive help2man gtk-doc gengetopt dblatex valgrind gperf mono-devel codespell graphviz | tee pkgs.log | tail
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git
-  - time ./configure --enable-java --enable-gcc-warnings=error
+  - time ./configure --enable-gcc-warnings=error
   - time make -j$(nproc) check V=1 VERBOSE=t
   - time make -j$(nproc) distcheck V=1 VERBOSE=t
   - !reference [.save-artifacts, script]
@@ -526,11 +526,11 @@ B-Ubuntu-rolling:
   before_script:
   - cat /etc/os-release
   - time apt-get update
-  - time apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz mono-mcs gperf default-jdk-headless codespell | tee pkgs.log | tail
+  - time apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz mono-mcs gperf codespell | tee pkgs.log | tail
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git
-  - time ./configure --enable-java --enable-gcc-warnings=error
+  - time ./configure --enable-gcc-warnings=error
   - time make -j$(nproc) check V=1 VERBOSE=t
   - time make -j$(nproc) distcheck V=1 VERBOSE=t
   - git diff --exit-code # nothing should change version controlled files
@@ -727,7 +727,7 @@ R-Debian12:
   - time apt-get update -q
   - time apt-get install -y -q eatmydata
   - time apt-get update
-  - time eatmydata apt-get install -y -q make git wget autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz mono-mcs gperf default-jdk-headless wget libdigest-sha3-perl
+  - time eatmydata apt-get install -y -q make git wget autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz mono-mcs gperf wget libdigest-sha3-perl
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git
@@ -775,7 +775,7 @@ R-Ubuntu2404:
   - cat /etc/os-release
   - time apt-get update -q
   - time apt-get install -y -q eatmydata
-  - time eatmydata apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz ghostscript dotnet8 gperf default-jdk-headless patch codespell indent libdigest-sha3-perl
+  - time eatmydata apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz ghostscript dotnet8 gperf patch codespell indent libdigest-sha3-perl
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git
@@ -823,7 +823,7 @@ T-Trisquel10:
   - cat /etc/os-release
   - sed -i 's,http://archive.trisquel.info/trisquel,http://ftp.acc.umu.se/mirror/trisquel/packages,' /etc/apt/sources.list
   - time apt-get update -q
-  - time apt-get install -q -y --no-install-recommends make git wget ca-certificates autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz ghostscript mono-mcs gperf default-jdk-headless codespell datefudge patch
+  - time apt-get install -q -y --no-install-recommends make git wget ca-certificates autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz ghostscript mono-mcs gperf codespell datefudge patch
   script:
   - mkdir -pv ../b
   - cd ../b
@@ -852,7 +852,7 @@ T-Ubuntu2004:
   before_script:
   - cat /etc/os-release
   - time apt-get update -qq
-  - time apt-get install -y --no-install-recommends make git wget ca-certificates autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz ghostscript mono-mcs gperf default-jdk-headless codespell datefudge patch | tee pkgs.log | tail
+  - time apt-get install -y --no-install-recommends make git wget ca-certificates autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz ghostscript mono-mcs gperf codespell datefudge patch | tee pkgs.log | tail
   script:
   - tar xfz out/b-guix/src/libidn-*.tar.gz
   - cd $(tar tfa out/b-guix/src/libidn-*.tar.gz | head -n1)
@@ -879,7 +879,7 @@ S-Trisquel10:
   - sed -i 's,http://archive.trisquel.info/trisquel,http://ftp.acc.umu.se/mirror/trisquel/packages,' /etc/apt/sources.list
   - time apt-get update -y
   - time apt-get install -y -q eatmydata
-  - time eatmydata apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf default-jdk-headless codespell
+  - time eatmydata apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf codespell
   script:
   - mkdir -pv ../b
   - cd ../b
@@ -909,7 +909,7 @@ S-Ubuntu2004:
   - sed -i 's,http://archive.trisquel.info/trisquel,http://ftp.acc.umu.se/mirror/trisquel/packages,' /etc/apt/sources.list
   - time apt-get update -y
   - time apt-get install -y -q eatmydata
-  - time eatmydata apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf default-jdk-headless codespell
+  - time eatmydata apt-get install -y make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf codespell
   script:
   - tar xfz out/b-guix/src/*-*.tar.gz
   - cd $(tar tfa out/b-guix/src/*-*.tar.gz | head -n1)
@@ -1425,11 +1425,11 @@ macOS26Xcode26:
   stage: build
   before_script:
   - time apt-get update -qq
-  - time apt-get install -y -q make git wget autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz mono-mcs gperf default-jdk-headless codespell | tee pkgs.log | tail
+  - time apt-get install -y -q make git wget autoconf automake libtool gettext autopoint cvs texinfo texlive texlive-plain-generic texlive-extra-utils help2man gtk-doc-tools dblatex valgrind gengetopt graphviz mono-mcs gperf codespell | tee pkgs.log | tail
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git
-  - time ./configure --enable-gcc-warnings=error --enable-java --enable-gtk-doc --enable-gtk-doc-pdf
+  - time ./configure --enable-gcc-warnings=error --enable-gtk-doc --enable-gtk-doc-pdf
   - time make V=1
   - mkdir -p public
   - rm -rf public/reference

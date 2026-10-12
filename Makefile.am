@@ -21,9 +21,6 @@ if ENABLE_DOC
 SUBDIRS += doc
 endif
 SUBDIRS += fuzz examples
-if JAVA
-SUBDIRS += java
-endif
 if CSHARP
 SUBDIRS += csharp
 endif
@@ -40,10 +37,7 @@ EXTRA_DIST += FAQ libc/README libc/getaddrinfo-idn.txt libc/example.c	\
 	contrib/README contrib/idn-python/README			\
 	contrib/idn-python/Makefile contrib/idn-python/idn.c		\
 	contrib/idn-python/test.py contrib/web/idn.php			\
-	contrib/java/README contrib/java/autogen.sh			\
-	contrib/java/configure.ac contrib/java/Makefile.am		\
-	contrib/java/ExampleIDNA.java contrib/java/IDNA.java		\
-	contrib/java/IDNA.c contrib/doxygen/Doxyfile.in			\
+	contrib/doxygen/Doxyfile.in					\
 	contrib/doxygen/Doxyfile.orig contrib/doxygen/gdoc2doxygen
 
 # Visual Studio project files.

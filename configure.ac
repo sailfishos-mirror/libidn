@@ -88,20 +88,6 @@ m4_ifdef([GTK_DOC_USE_LIBTOOL], [], [
 AM_CONDITIONAL([GTK_DOC_USE_LIBTOOL], false)
 ])
 
-# Check for java
-AC_ARG_ENABLE(java, AS_HELP_STRING([--enable-java], [enable Java API]),,
-		enable_java=no)
-if test "$enable_java" != "no"; then
-  AX_JAVA_OPTIONS
-  AX_PROG_JAVAC
-  AX_PROG_JAVADOC
-  AX_PROG_JAR
-  AM_MISSING_PROG(JAVADOC, javadoc, $missing_dir)
-fi
-AM_CONDITIONAL(JAVA, test "$enable_java" != "no")
-AC_MSG_CHECKING([if implementation in Java should be built])
-AC_MSG_RESULT($enable_java)
-
 # Check for C#
 if test -n "$HAVE_CSHARPCOMP"; then
   gt_CSHARPEXEC
@@ -230,7 +216,6 @@ AC_CONFIG_FILES([
   csharp/Makefile
   doc/Makefile
   doc/cyclo/Makefile
-  doc/java/Makefile
   doc/reference/Makefile
   doc/reference/version.xml
   doc/specifications/Makefile
@@ -238,18 +223,6 @@ AC_CONFIG_FILES([
   examples/Makefile
   fuzz/Makefile
   gl/Makefile
-  java/Makefile
-  java/pom.xml
-  java/src/Makefile
-  java/src/main/Makefile
-  java/src/main/java/Makefile
-  java/src/main/java/gnu/Makefile
-  java/src/main/java/gnu/inet/Makefile
-  java/src/main/java/gnu/inet/encoding/Makefile
-  java/src/test/Makefile
-  java/src/test/java/Makefile
-  java/src/util/Makefile
-  java/src/util/java/Makefile
   lib/Makefile
   lib/gl/Makefile
   lib/libidn.pc
@@ -284,7 +257,6 @@ AC_MSG_NOTICE([summary of main build options:
   iconv:              $am_cv_func_iconv_summary $LTLIBICONV
   Version script:     $have_ld_version_script
   TLD code:           $enable_tld
-  Build Java port:    $enable_java
   Build C# port:      $enable_csharp
   Address Sanitizer:  $asan
   UB Sanitizer:       $ubsan

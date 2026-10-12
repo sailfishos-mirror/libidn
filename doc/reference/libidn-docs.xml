@@ -21,8 +21,8 @@
     <para>
 GNU Libidn is a fully documented implementation of the Stringprep,
 Punycode and IDNA specifications.  Libidn's purpose is to encode and
-decode internationalized domain name strings.  There are native C, C#
-and Java libraries.
+decode internationalized domain name strings.  There are native C and C#
+libraries.
     </para>
 
     <para>
@@ -60,8 +60,8 @@ new system-wide getaddrinfo flag for IDN processing.
 Libidn is developed for the GNU/Linux system, but runs on over 20 Unix
 platforms (including Solaris, IRIX, AIX, and Tru64) and Windows.  The
 library is written in C and (parts of) the API is also accessible from
-C++, Emacs Lisp, Python and Java.  A native Java and C# port is
-included.
+C++, Emacs Lisp and Python.  A native C# port is included.
+The native Java port is maintained as a separate project.
     </para>
 
     <para>

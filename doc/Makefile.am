@@ -16,7 +16,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-SUBDIRS = specifications tld java cyclo
+SUBDIRS = specifications tld cyclo
 if ENABLE_GTK_DOC
 SUBDIRS += . reference
 endif

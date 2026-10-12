@@ -209,7 +209,7 @@ B-PureOS10:
   extends: .pureosdebian
 
 B-Debian11:
-  image: debian:11-slim
+  image: debian/eol:bullseye
   extends: .pureosdebian
 
 B-Devuan5:
@@ -218,6 +218,14 @@ B-Devuan5:
 
 B-Debian12:
   image: debian:12-slim
+  extends: .pureosdebian
+
+B-Devuan6:
+  image: devuan/devuan:excalibur
+  extends: .pureosdebian
+
+B-Debian13:
+  image: debian:13-slim
   extends: .pureosdebian
 
 B-Trisquel11:

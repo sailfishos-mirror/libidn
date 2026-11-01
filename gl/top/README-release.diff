@@ -41,7 +41,7 @@
  
 -    ./bootstrap && ./configure
 +    ./bootstrap
-+    ./configure --enable-java --enable-gtk-doc-pdf
++    ./configure --enable-gtk-doc-pdf
  
  * Pre-release testing: ensure that the following commands succeed:
  

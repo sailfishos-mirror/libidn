@@ -1178,7 +1178,7 @@ Guix:
   - time make -j$(nproc) check V=1 VERBOSE=t
 
 Mingw32:
-  image: debian:12-slim
+  image: debian:stable-slim
   stage: test
   needs: [B-Guix]
   before_script:
@@ -1197,7 +1197,7 @@ Mingw32:
   - time make -k -j$(nproc) check V=1 VERBOSE=t
 
 Mingw64:
-  image: debian:12-slim
+  image: debian:stable-slim
   stage: test
   needs: [B-Guix]
   before_script:

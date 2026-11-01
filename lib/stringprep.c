@@ -193,7 +193,7 @@ stringprep_4i (uint32_t *ucs4, size_t *len, size_t maxucs4len,
 	{
 	case STRINGPREP_NFKC:
 	  {
-	    uint32_t *q = 0;
+	    uint32_t *q = NULL;
 
 	    if (UNAPPLICAPLEFLAGS (flags, profile[i].flags))
 	      break;
@@ -447,7 +447,7 @@ stringprep (char *in,
       return rc;
     }
 
-  utf8 = stringprep_ucs4_to_utf8 (ucs4, ucs4len, 0, 0);
+  utf8 = stringprep_ucs4_to_utf8 (ucs4, ucs4len, NULL, NULL);
   free (ucs4);
   if (!utf8)
     return STRINGPREP_ICONV_ERROR;

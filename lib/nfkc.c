@@ -1078,7 +1078,7 @@ stringprep_ucs4_nfkc_normalize (const uint32_t *str, ssize_t len)
   char *p;
   uint32_t *result_wc;
 
-  p = stringprep_ucs4_to_utf8 (str, len, 0, 0);
+  p = stringprep_ucs4_to_utf8 (str, len, NULL, NULL);
   if (!p)
     return NULL;
 

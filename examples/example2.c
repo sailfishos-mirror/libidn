@@ -198,7 +198,7 @@ main (int argc, char **argv)
       for (p = input; *p != 0; ++p)
 	{
 	  const char *pp = strchr (print_ascii, *p);
-	  if (pp == 0)
+	  if (pp == NULL)
 	    fail (invalid_input);
 	  *p = pp - print_ascii;
 	}

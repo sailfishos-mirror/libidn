@@ -193,7 +193,7 @@ B-AlmaLinux10:
   - cat /etc/os-release
   - time apt-get update -q
   - time apt-get install -y -q eatmydata
-  - time eatmydata apt-get install -qqy --no-install-recommends make git wget autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf patch
+  - time eatmydata apt-get install -qqy --no-install-recommends make git wget ca-certificates autoconf automake libtool gettext autopoint cvs texinfo help2man gtk-doc-tools valgrind gengetopt graphviz mono-mcs gperf patch
   script:
   - !reference [.gnulib-fetch, script]
   - time ./bootstrap --skip-po --no-git

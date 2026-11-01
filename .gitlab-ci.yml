@@ -489,7 +489,7 @@ B-macOS15Xcode16:
     HOMEBREW_NO_INSTALL_UPGRADE: 1
     HOMEBREW_NO_INSTALL_CLEANUP: 1
     HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
-    WERROR_CFLAGS: "-Wno-error=format-nonliteral -Wno-error=format-security"
+    WERROR_CFLAGS: "-Wno-error=format-nonliteral -Wno-error=format-security -Wno-error=unused-parameter"
   before_script:
   - brew install wget autoconf automake libtool gengetopt help2man texinfo graphviz coreutils
   script:
@@ -516,7 +516,7 @@ B-macOS26Xcode26:
     HOMEBREW_NO_INSTALL_UPGRADE: 1
     HOMEBREW_NO_INSTALL_CLEANUP: 1
     HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
-    WERROR_CFLAGS: "-Wno-error=format-nonliteral -Wno-error=format-security"
+    WERROR_CFLAGS: "-Wno-error=format-nonliteral -Wno-error=format-security -Wno-error=unused-parameter"
   before_script:
   - brew install wget autoconf automake libtool gengetopt help2man texinfo graphviz coreutils
   script:
@@ -1418,7 +1418,7 @@ macOS26Xcode26:
   stage: test
   needs: [B-Guix]
   variables:
-    WERROR_CFLAGS: "-Wno-error=format-nonliteral -Wno-error=format-security"
+    WERROR_CFLAGS: "-Wno-error=format-nonliteral -Wno-error=format-security -Wno-error=unused-parameter"
   script:
   - gzip -cd out/b-guix/libidn-*.tar.gz | tar xf -
   - cd $(gzip -cd out/b-guix/libidn-*.tar.gz | tar tf - | head -n1)

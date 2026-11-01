@@ -153,6 +153,7 @@ AS_IF([test "$enable_gcc_warnings" != no],
      gl_WARN_ADD([-Wno-error=suggest-attribute=malloc], [WERROR_CFLAGS])
      gl_WARN_ADD([-Wno-error=overlength-strings], [WERROR_CFLAGS])
      gl_WARN_ADD([-Wno-error=analyzer-out-of-bounds], [WERROR_CFLAGS])
+     gl_WARN_ADD([-Wno-error=useless-cast], [WERROR_CFLAGS])
    fi
 
    # Setup the list of meaningful warning options for the C compiler.

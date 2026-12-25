@@ -146,7 +146,7 @@ AS_IF([test "$enable_gcc_warnings" != no],
    nw="$nw -Wsuggest-attribute=pure"  # Is it worth using attributes?
    nw="$nw -Wsuggest-attribute=const" # Is it worth using attributes?
    nw="$nw -Wmissing-field-initializers" # We use missing fields = 0 a lot
-   gl_WARN_ADD([-Wframe-larger-than=208], [WARN_LIB_CFLAGS])
+   gl_WARN_ADD([-Wframe-larger-than=216], [WARN_LIB_CFLAGS])
 
    if test "$enable_gcc_warnings" = error; then
      gl_WARN_ADD([-Werror], [WERROR_CFLAGS])

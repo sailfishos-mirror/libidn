@@ -1,17 +1,16 @@
 # Latvian Translation for libidin.
 # Copyright (C) 2026 Free Software Foundation, Inc.
 # This file is distributed under the same license as the libidn package.
-# Rihards Prieditis <rprieditis@gmail.com>, 2026.
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: libidn 1.44\n"
 "Report-Msgid-Bugs-To: bug-libidn@gnu.org\n"
 "POT-Creation-Date: 2026-06-16 15:38+0000\n"
-"PO-Revision-Date: 2026-10-17 15:50+0300\n"
-"Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
-"Language-Team: Latvian <translation-team-lv@lists.sourceforge.net>\n"
+"PO-Revision-Date: 2026-11-07 20:26+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
 "Language: lv\n"
 "X-Bugs: Report translation errors to the Language-Team address.\n"
 "MIME-Version: 1.0\n"
@@ -35,7 +34,7 @@ msgstr "Punycode apstrāde neizdevās"
 
 #: lib/strerror-idna.c:94
 msgid "Non-digit/letter/hyphen in input"
-msgstr "Ievadē ir simbols, kas nav cipars/burts/defise"
+msgstr "Ievadē ir rakstzīme, kas nav cipars/burts/defise"
 
 #: lib/strerror-idna.c:98
 msgid "Forbidden leading or trailing minus sign ('-')"
@@ -47,7 +46,7 @@ msgstr "Izvade būtu pārāk liela vai pārāk maza"
 
 #: lib/strerror-idna.c:106
 msgid "Input does not start with ACE prefix ('xn--')"
-msgstr "Ievade nesākas ar ACE prefiksu ('xn--')"
+msgstr "Ievade nesākas ar ACE priedēkli ('xn--')"
 
 #: lib/strerror-idna.c:110
 msgid "String not idempotent under ToASCII"
@@ -55,7 +54,7 @@ msgstr "Virkne nav idempotenta ToASCII transformācijā"
 
 #: lib/strerror-idna.c:114
 msgid "Input already contain ACE prefix ('xn--')"
-msgstr "Ievadē jau ir ACE prefikss ('xn--')"
+msgstr "Ievadē jau ir ACE priedēklis ('xn--')"
 
 #: lib/strerror-idna.c:118 lib/strerror-stringprep.c:127 lib/strerror-tld.c:84
 msgid "Character encoding conversion error"
@@ -171,11 +170,11 @@ msgid ""
 msgstr ""
 "Komandrindas saskarne internacionalizēto domēna vārdu bibliotēkai.\n"
 "\n"
-"Paredzēts, ka visas virknes ir kodētas jūsu lokāles izmantotajā vēlamajā\n"
-"rakstzīmju kopā. Lietojiet --debug, lai noskaidrotu, kāda ir šī rakstzīmju kopa. Jūs\n"
-"varat aizstāt izmantoto rakstzīmju kopu, iestatot vides mainīgo CHARSET.\n"
+"Paredzēts, ka visas virknes ir kodētas jūsu lokāles vēlamajā rakstzīmju\n"
+"kopā.  Izmantojiet --debug, lai noskaidrotu, kāda ir šī rakstzīmju kopa.\n"
+"Izmantoto rakstzīmju kopu var aizstāt, iestatot vides mainīgo CHARSET.\n"
 "\n"
-"Lai apstrādātu virkni, kas sākas ar '-', piemēram, '-foo', lietojiet '--',\n"
+"Lai apstrādātu virkni, kas sākas ar '-', piemēram, '-foo', izmantojiet '--',\n"
 "lai norādītu parametru beigas, piemēram: idn --quiet -a -- -foo\n"
 "\n"
 "Obligātie argumenti garajām opcijām ir obligāti arī īsajām opcijām.\n"
@@ -207,8 +206,10 @@ msgid ""
 "      --allow-unassigned   Toggle IDNA AllowUnassigned flag (default off)\n"
 "      --usestd3asciirules  Toggle IDNA UseSTD3ASCIIRules flag (default off)\n"
 msgstr ""
-"      --allow-unassigned   Pārslēgt IDNA AllowUnassigned karogu (pēc noklusējuma izslēgts)\n"
-"      --usestd3asciirules  Pārslēgt IDNA UseSTD3ASCIIRules karogu (pēc noklusējuma izslēgts)\n"
+"      --allow-unassigned   Pārslēgt IDNA AllowUnassigned karogu (pēc noklusējuma\n"
+"                           izslēgts)\n"
+"      --usestd3asciirules  Pārslēgt IDNA UseSTD3ASCIIRules karogu (pēc\n"
+"                           noklusējuma izslēgts)\n"
 
 #: src/idn.c:103
 msgid ""
